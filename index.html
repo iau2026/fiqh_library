@@ -40,6 +40,7 @@ html[data-theme="sepia"]{
   --c-res:#EDE7F7;  --a-res:#5A3996;
   --c-ext:#0A3A33; --on-sacc:#FFFFFF;
   --c-cat:#FBE9E6; --a-cat:#A13A3A;
+  --c-dict:#E2F1F4; --a-dict:#0F6578;
 }
 html[data-theme="dark"]{
   --c-prog:#0F2240; --a-prog:#7FB0EA;
@@ -48,6 +49,7 @@ html[data-theme="dark"]{
   --c-res:#241B3A;  --a-res:#B79CF0;
   --c-ext:#062A25; --on-sacc:#08162B;
   --c-cat:#2A171A; --a-cat:#F0A0A0;
+  --c-dict:#0C2A31; --a-dict:#6CCBDD;
 }
 html[data-theme="sepia"]{
   --c-prog:#DCE3E8; --a-prog:#2B4C78;
@@ -56,12 +58,14 @@ html[data-theme="sepia"]{
   --c-res:#E7DAE2;  --a-res:#6A3F7A;
   --c-ext:#1F3B34; --on-sacc:#FFFFFF;
   --c-cat:#EBD9D2; --a-cat:#8C2E21;
+  --c-dict:#D6E4E1; --a-dict:#1C5F63;
 }
 .s-prog{--sbg:var(--c-prog); --sacc:var(--a-prog)}
 .s-cat {--sbg:var(--c-cat);  --sacc:var(--a-cat)}
 .s-madh{--sbg:var(--c-madh); --sacc:var(--a-madh)}
 .s-lib {--sbg:var(--c-lib);  --sacc:var(--a-lib)}
 .s-res {--sbg:var(--c-res);  --sacc:var(--a-res)}
+.s-dict{--sbg:var(--c-dict); --sacc:var(--a-dict)}
 .s-ext {--sbg:var(--c-ext);  --sacc:var(--gold-soft)}
 
 /* ================= Language typography ================= */
@@ -390,12 +394,33 @@ html:has(dialog[open]){overflow:hidden}
 .s-ext .shead p{color:var(--on-hero-muted)}
 .ext{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px}
 .xcard{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:14px}
-.xh{font-size:1.5rem; margin:56px 0 6px; color:var(--on-hero)}
-.xp{margin:0 0 22px; color:var(--on-hero-muted); max-width:62ch}
-.ext3{grid-template-columns:repeat(3, minmax(0,1fr))}
-.xt{font-family:var(--display); font-size:1.25rem; color:var(--on-hero)}
-.xs{font-size:.88rem; color:var(--on-hero-muted); margin-block-start:-8px}
-@media (max-width:900px){ .ext3{grid-template-columns:1fr} }
+#dictionary{position:relative; overflow:hidden}
+.dwm{position:absolute; inset-block-start:34px; inset-inline-end:max(24px, 4vw); display:flex; gap:26px; align-items:flex-start; pointer-events:none; user-select:none; color:var(--sacc); opacity:.1; font-family:var(--display); line-height:1}
+.dwm span{font-size:clamp(5rem, 12vw, 10rem)}
+.dwm span:nth-child(even){margin-block-start:44px}
+#dictionary .wrap{position:relative}
+.dpanel{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:clamp(20px, 3.5vw, 38px); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:26px; max-width:980px}
+.dl{display:block; font-size:.78rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-block-end:10px}
+html[lang="bn"] .dl, html[lang="ar"] .dl{letter-spacing:0; text-transform:none; font-size:.92rem}
+.dfrom{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px}
+.dtile{appearance:none; font:inherit; cursor:pointer; text-align:center; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:18px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:4px; transition:transform .15s, border-color .15s, background .15s}
+.dtile:hover{transform:translateY(-2px); border-color:var(--sacc)}
+.dtile .dg{font-family:var(--display); font-size:2rem; line-height:1.2}
+.dtile .dn2{font-size:.86rem; color:var(--muted)}
+.dtile[aria-pressed="true"]{background:var(--sacc); border-color:var(--sacc); color:var(--on-sacc,#fff); box-shadow:0 10px 22px -12px var(--sacc)}
+.dtile[aria-pressed="true"] .dn2{color:inherit; opacity:.9}
+.dto{display:flex; flex-wrap:wrap; gap:10px}
+.dchip{appearance:none; font:inherit; font-weight:600; cursor:pointer; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:999px; padding:9px 20px; transition:background .15s, border-color .15s}
+.dchip:hover{border-color:var(--sacc)}
+.dchip[aria-pressed="true"]{background:color-mix(in srgb, var(--sacc) 14%, var(--surface)); border-color:var(--sacc); color:var(--sacc)}
+.dbig{display:flex; gap:0; border:2px solid var(--sacc); border-radius:14px; overflow:hidden; background:var(--bg)}
+.dbig input{flex:1; min-width:0; font:inherit; font-size:1.3rem; padding:18px 22px; border:0; background:transparent; color:var(--ink)}
+.dbig input:focus-visible{outline:none}
+.dbig:focus-within{box-shadow:0 0 0 4px color-mix(in srgb, var(--sacc) 22%, transparent)}
+.dbig button{flex:none; cursor:pointer; font:inherit; font-weight:700; font-size:1.05rem; padding:0 32px; border:0; background:var(--sacc); color:var(--on-sacc,#fff)}
+.dvia{margin:0; font-size:.88rem; color:var(--muted); min-height:1.3em}
+.dvia.on{color:var(--sacc); font-weight:600}
+@media (max-width:640px){ .dfrom{grid-template-columns:repeat(2, minmax(0,1fr))} .dbig button{padding:0 20px} .dbig input{font-size:1.1rem; padding:15px 16px} }
 .xcard .ar{font-family:"Amiri",serif; font-size:2.4rem; line-height:1.3; color:var(--gold-soft); direction:rtl; text-align:start}
 .btn{display:inline-block; text-align:center; font:inherit; font-size:.97rem; font-weight:600; text-decoration:none; padding:13px 22px; border-radius:8px; min-height:48px; background:var(--gold-soft); color:#0E1626; border:1.5px solid var(--gold-soft)}
 .btn:hover{filter:brightness(1.07)}
@@ -490,7 +515,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
         <li><a href="#/programs"><span class="mt" data-i18n="n3">Academic Programs</span></a></li>
         <li><a href="#/courses"><span class="mt" data-i18n="n4">Course Catalogue</span></a></li>
         <li><a href="#/library"><span class="mt" data-i18n="n5">Digital Library</span></a></li>
-        <li><a href="#dictionary"><span class="mt" data-i18n="dict_h">Dictionary</span></a></li>
+        <li><a href="#/dictionary"><span class="mt" data-i18n="dict_h">Dictionary</span></a></li>
         <li><a href="#enc"><span class="mt" data-i18n="n6">Fiqh Encyclopedia</span></a></li>
         <li><a href="#madhhab"><span class="mt" data-i18n="n7">Comparative Fiqh</span></a></li>
         <li><a href="#research"><span class="mt" data-i18n="n8">Research Center</span></a></li>
@@ -636,7 +661,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
         <p data-i18n="q4_d">Two trusted external websites for reading, translation and search.</p>
         <span class="go" data-i18n="cta4">See the links</span>
       </a>
-      <a class="acard" href="#dictionary">
+      <a class="acard" href="#/dictionary">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h17a3 3 0 0 1 3 3v19H9a3 3 0 0 1-3-3z"/><path d="M12 22l4-11 4 11M13.6 18h4.8"/></svg>
         <h3 data-i18n="dict_h">Dictionary</h3>
         <p data-i18n="q5_d">Meaning, pronunciation and examples in Bangla, English and Arabic.</p>
@@ -800,6 +825,20 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
     </div>
   </section>
 
+  <!-- ============ Dictionary page ============ -->
+  <section class="sect s-dict" id="dictionary" data-page="dictionary" aria-labelledby="h-dict">
+    <div class="dwm" aria-hidden="true"><span lang="ar">ع</span><span lang="bn">অ</span><span lang="en">A</span><span lang="ur">ا</span></div>
+    <div class="wrap">
+      <a class="crumb" href="#/"><span data-i18n="n1">Home</span></a>
+      <div class="shead">
+        <hr class="rule">
+        <h2 id="h-dict" data-i18n="dict_h">Dictionary</h2>
+        <p data-i18n="d_i">Choose a dictionary and type a word. The search opens on that dictionary's own website. This portal does not keep its own word meanings.</p>
+      </div>
+      <div id="dictGroups"></div>
+    </div>
+  </section>
+
   <!-- ============ Home: library by language ============ -->
   <section class="sect s-lib" data-page="home" aria-labelledby="hh-lib">
     <div class="wrap">
@@ -870,37 +909,6 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
           <form class="xform" action="https://sunnah.com/search" method="get" target="_blank" rel="noopener noreferrer" role="search">
             <label class="sr-only" for="hIn" data-i18n="e_hl">Search the Hadith</label>
             <input id="hIn" name="q" type="search" required autocomplete="off" data-i18n-ph="e_hph" placeholder="Search the Hadith">
-            <button class="btn" type="submit" data-i18n="e_go">Search</button>
-          </form>
-        </div>
-      </div>
-      <h3 class="xh" id="dictionary" data-i18n="dict_h">Dictionary</h3>
-      <p class="xp" data-i18n="d_i">Look up a word. The search opens on a trusted dictionary website. This portal does not keep its own word meanings.</p>
-      <div class="ext ext3">
-        <div class="xcard">
-          <span class="xt" data-i18n="d_bnen">Bangla to English</span>
-          <span class="xs" data-i18n="d_ba">Bangla Academy dictionary</span>
-          <form class="xform" action="https://accessibledictionary.gov.bd/bengali-to-english/" method="get" target="_blank" rel="noopener noreferrer" role="search">
-            <label class="sr-only" for="dB" data-i18n="d_bnen">Bangla to English</label>
-            <input id="dB" name="q" type="search" required autocomplete="off" lang="bn" data-i18n-ph="d_ph" placeholder="Type a word">
-            <button class="btn" type="submit" data-i18n="e_go">Search</button>
-          </form>
-        </div>
-        <div class="xcard">
-          <span class="xt" data-i18n="d_enbn">English to Bangla</span>
-          <span class="xs" data-i18n="d_ba">Bangla Academy dictionary</span>
-          <form class="xform" action="https://accessibledictionary.gov.bd/english-to-bengali/" method="get" target="_blank" rel="noopener noreferrer" role="search">
-            <label class="sr-only" for="dE" data-i18n="d_enbn">English to Bangla</label>
-            <input id="dE" name="q" type="search" required autocomplete="off" data-i18n-ph="d_ph" placeholder="Type a word">
-            <button class="btn" type="submit" data-i18n="e_go">Search</button>
-          </form>
-        </div>
-        <div class="xcard">
-          <span class="xt" data-i18n="d_any">Arabic, Bangla and English</span>
-          <span class="xs" data-i18n="d_wk">Wiktionary</span>
-          <form class="xform" action="https://en.wiktionary.org/w/index.php" method="get" target="_blank" rel="noopener noreferrer" role="search">
-            <label class="sr-only" for="dW" data-i18n="d_any">Arabic, Bangla and English</label>
-            <input id="dW" name="search" type="search" required autocomplete="off" data-i18n-ph="d_ph" placeholder="Type a word">
             <button class="btn" type="submit" data-i18n="e_go">Search</button>
           </form>
         </div>
@@ -1126,9 +1134,11 @@ var T = {
   f4_d:["Islamic law and present-day questions.","ইসলামি আইন ও সমসাময়িক প্রশ্ন।","الفقه الإسلامي والمسائل المعاصرة."],
   f5_d:["Islamic and academic journals.","ইসলামি ও একাডেমিক জার্নাল।","المجلات الإسلامية والأكاديمية."],
   f6_d:["Biographies of scholars and authors.","আলেম ও লেখকদের জীবনী।","سِيَر العلماء والمؤلفين."],
-  d_i:["Look up a word. The search opens on a trusted dictionary website. This portal does not keep its own word meanings.","শব্দ খুঁজুন। খোঁজা একটি নির্ভরযোগ্য অভিধান ওয়েবসাইটে খুলবে। এই পোর্টালের নিজস্ব শব্দার্থ নেই।","ابحث عن كلمة. يفتح البحث في موقع قاموس موثوق. لا يحتفظ هذا الموقع بمعاني الكلمات بنفسه."],
-  d_bnen:["Bangla to English","বাংলা থেকে ইংরেজি","من البنغالية إلى الإنجليزية"], d_enbn:["English to Bangla","ইংরেজি থেকে বাংলা","من الإنجليزية إلى البنغالية"],
-  d_ba:["Bangla Academy dictionary","বাংলা একাডেমির অভিধান","قاموس أكاديمية بنغلا"], d_any:["Arabic, Bangla and English","আরবি, বাংলা ও ইংরেজি","العربية والبنغالية والإنجليزية"], d_wk:["Wiktionary","উইকিশনারি","ويكاموس"], d_ph:["Type a word","একটি শব্দ লিখুন","اكتب كلمة"],
+  d_i:["Choose a dictionary and type a word. The search opens on that dictionary's own website. This portal does not keep its own word meanings.","একটি অভিধান বেছে শব্দ লিখুন। খোঁজা ওই অভিধানের নিজস্ব ওয়েবসাইটে খুলবে। এই পোর্টালের নিজস্ব শব্দার্থ নেই।","اختر قاموسًا واكتب كلمة. يفتح البحث في موقع القاموس نفسه. لا يحتفظ هذا الموقع بمعاني الكلمات بنفسه."],
+  ln_ar:["Arabic","আরবি","العربية"], ln_bn:["Bangla","বাংলা","البنغالية"], ln_en:["English","ইংরেজি","الإنجليزية"], ln_ur:["Urdu","উর্দু","الأردية"],
+  d_ph:["Type a word","একটি শব্দ লিখুন","اكتب كلمة"],
+  d_fromL:["Search in","যে ভাষায় খুঁজবেন","ابحث بلغة"], d_toL:["Meaning in","অর্থ দেখুন","المعنى بلغة"], d_via:["Searches on {s}","{s}-এ খোঁজা হবে","يبحث في {s}"],
+  d_bnonly:["Type a Bangla word.","একটি বাংলা শব্দ লিখুন।","اكتب كلمة بالبنغالية."],
   e_h:["Qur'an and Hadith","কুরআন ও হাদিস","القرآن والحديث"],
   e_i:["Search the Qur'an and the Hadith from here. The search opens on two trusted websites, Quran.com and Sunnah.com. This portal does not run its own Qur'an or Hadith search.","এখান থেকেই কুরআন ও হাদিসে অনুসন্ধান করুন। অনুসন্ধান দুটি নির্ভরযোগ্য ওয়েবসাইট, Quran.com ও Sunnah.com-এ খুলবে। এই পোর্টাল নিজে কুরআন বা হাদিসের অনুসন্ধান চালায় না।","ابحث في القرآن والحديث من هنا. يُفتح البحث في موقعين موثوقين: Quran.com وSunnah.com. هذه البوابة لا تدير بحثًا خاصًا بها في القرآن أو الحديث."],
   e_ql:["Search the Qur'an","কুরআনে খুঁজুন","ابحث في القرآن"], e_qph:["Search the Qur'an","কুরআনে খুঁজুন","ابحث في القرآن الكريم"],
@@ -1224,7 +1234,7 @@ function setLang(l){
   document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
   document.getElementById("searchStatus").textContent = "";
   updateCat();
-  updateLib(); updateHome();
+  updateLib(); updateHome(); updateDict();
   store("afis-lang", l);
 }
 function el(tag, cls, text, dir){
@@ -1483,6 +1493,93 @@ function updateLib(){
 }
 
 
+
+/* Dictionary page: each option searches on the dictionary's own website */
+var CAMB = "https://dictionary.cambridge.org/translate/";
+var DICTS = [
+  {g:"ar", a:"ar", b:"ar", src:"Almaany", mode:"almaany", site:"https://www.almaany.com/"},
+  {g:"ar", a:"ar", b:"bn", src:"Cambridge", mode:"copy", site:CAMB+"arabic-bengali/"},
+  {g:"ar", a:"ar", b:"en", src:"Cambridge", mode:"copy", site:CAMB+"arabic-english/"},
+  {g:"ar", a:"ar", b:"ur", src:"Cambridge", mode:"copy", site:CAMB+"arabic-urdu/"},
+  {g:"bn", a:"bn", b:"bn", src:"eBanglaLibrary", mode:"letter", site:"https://www.ebanglalibrary.com/category/%e0%a6%ac%e0%a6%be%e0%a6%82%e0%a6%b2%e0%a6%be-%e0%a6%a1%e0%a6%bf%e0%a6%95%e0%a6%b6%e0%a6%a8%e0%a6%be%e0%a6%b0%e0%a6%bf/%e0%a6%ac%e0%a6%be%e0%a6%82%e0%a6%b2%e0%a6%be-%e0%a6%85%e0%a6%ad%e0%a6%bf%e0%a6%a7%e0%a6%be%e0%a6%a8/"},
+  {g:"bn", a:"bn", b:"ar", src:"Cambridge", mode:"copy", site:CAMB+"bengali-arabic/"},
+  {g:"bn", a:"bn", b:"en", src:"Bangla Academy", mode:"gov", site:"https://accessibledictionary.gov.bd/bengali-to-english/"},
+  {g:"bn", a:"bn", b:"ur", src:"Cambridge", mode:"copy", site:CAMB+"bengali-urdu/"},
+  {g:"en", a:"en", b:"en", src:"Cambridge", mode:"entry", site:"https://dictionary.cambridge.org/", path:"english"},
+  {g:"en", a:"en", b:"bn", src:"Cambridge", mode:"entry", site:CAMB+"english-bengali/", path:"english-bengali"},
+  {g:"en", a:"en", b:"ar", src:"Cambridge", mode:"entry", site:CAMB+"english-arabic/", path:"english-arabic"},
+  {g:"en", a:"en", b:"ur", src:"Cambridge", mode:"entry", site:CAMB+"english-urdu/", path:"english-urdu"},
+  {g:"ur", a:"ur", b:"ur", src:"Rekhta", mode:"rekhta", site:"https://www.rekhtadictionary.com/"},
+  {g:"ur", a:"ur", b:"ar", src:"Cambridge", mode:"copy", site:CAMB+"urdu-arabic/"},
+  {g:"ur", a:"ur", b:"bn", src:"Cambridge", mode:"copy", site:CAMB+"urdu-bengali/"},
+  {g:"ur", a:"ur", b:"en", src:"Cambridge", mode:"copy", site:CAMB+"urdu-english/"}
+];
+function dictTarget(d, w){
+  var slug = w.toLowerCase().replace(/\s+/g, "-");
+  if (d.mode === "almaany") return "https://www.almaany.com/ar/dict/ar-ar/" + encodeURIComponent(w.replace(/\s+/g, "-")) + "/";
+  if (d.mode === "gov") return d.site + "?q=" + encodeURIComponent(w);
+  if (d.mode === "entry") return "https://dictionary.cambridge.org/dictionary/" + d.path + "/" + encodeURIComponent(slug);
+  if (d.mode === "rekhta"){
+    if (/[\u0600-\u06FF]/.test(w)) return "https://rekhta.org/urdudictionary?q=" + encodeURIComponent(w);
+    return "https://www.rekhtadictionary.com/meaning-of-" + encodeURIComponent(slug.replace(/['.]/g, ""));
+  }
+  if (d.mode === "letter"){
+    if (!/[\u0980-\u09FF]/.test(w.charAt(0))) return null;
+    var L = w.indexOf("\u0995\u09CD\u09B7") === 0 ? "\u0995\u09CD\u09B7" : w.charAt(0);
+    return d.site + encodeURIComponent(L).replace(/%[0-9A-F]{2}/g, function(m){ return m.toLowerCase(); }) + "/";
+  }
+  return d.site;
+}
+var dictFrom = "ar", dictTo = "ar", GLYPH = {ar:"عربي", bn:"বাংলা", en:"English", ur:"اردو"};
+function updateDict(){
+  var i = LANGS.indexOf(root.lang), box = document.getElementById("dictGroups");
+  if (!box) return;
+  var old = box.querySelector("input"), val = old ? old.value : "";
+  box.textContent = "";
+  var panel = el("div", "dpanel");
+  var rowF = el("div"), rowT = el("div");
+  rowF.appendChild(el("span", "dl", T.d_fromL[i])); rowT.appendChild(el("span", "dl", T.d_toL[i]));
+  var fromBox = el("div", "dfrom"), toBox = el("div", "dto");
+  fromBox.setAttribute("role", "group"); toBox.setAttribute("role", "group");
+  ["ar","bn","en","ur"].forEach(function(g){
+    var t = el("button", "dtile"); t.type = "button"; t.setAttribute("data-f", g);
+    t.appendChild(el("span", "dg", GLYPH[g])).setAttribute("lang", g);
+    t.appendChild(el("span", "dn2", T["ln_" + g][i]));
+    t.addEventListener("click", function(){ dictFrom = g; sel(); });
+    fromBox.appendChild(t);
+    var c = el("button", "dchip", T["ln_" + g][i]); c.type = "button"; c.setAttribute("data-t", g);
+    c.addEventListener("click", function(){ dictTo = g; sel(); });
+    toBox.appendChild(c);
+  });
+  rowF.appendChild(fromBox); rowT.appendChild(toBox);
+  var f = el("form", "dbig"); f.setAttribute("role", "search");
+  var inp = el("input"); inp.type = "search"; inp.required = true; inp.autocomplete = "off"; inp.value = val;
+  var btn = el("button", "", T.e_go[i]); btn.type = "submit";
+  f.appendChild(inp); f.appendChild(btn);
+  var via = el("p", "dvia");
+  panel.appendChild(rowF); panel.appendChild(rowT); panel.appendChild(f); panel.appendChild(via);
+  box.appendChild(panel);
+  function cur(){ return DICTS.filter(function(d){ return d.a === dictFrom && d.b === dictTo; })[0]; }
+  function sel(){
+    var j = LANGS.indexOf(root.lang), d = cur();
+    fromBox.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-f") === dictFrom); });
+    toBox.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-t") === dictTo); });
+    inp.dir = (dictFrom === "ar" || dictFrom === "ur") ? "rtl" : "ltr";
+    inp.placeholder = T.d_ph[j];
+    inp.setAttribute("aria-label", T["ln_" + dictFrom][j] + " \u2192 " + T["ln_" + dictTo][j]);
+    via.className = "dvia"; via.textContent = T.d_via[j].replace("{s}", d.src);
+  }
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var j = LANGS.indexOf(root.lang), d = cur(), w = inp.value.trim(); if (!w) return;
+    var url = dictTarget(d, w);
+    if (!url){ via.textContent = T.d_bnonly[j]; via.className = "dvia on"; return; }
+    if (d.mode === "copy"){ try { navigator.clipboard.writeText(w).catch(function(){}); } catch(x){} }
+    window.open(url, "_blank", "noopener");
+  });
+  sel();
+}
+
 /* Home previews: courses, library shelves */
 var HOME_COURSES = ["206102","206203","206205","206206","206301","206302","206305","206401"];
 function updateHome(){
@@ -1563,7 +1660,7 @@ document.getElementById("searchForm").addEventListener("submit", function(e){
 
 
 /* Pages: one file, separate pages by hash (#/programs, #/courses, #/library) */
-var PAGES = ["programs","courses","library"], curView = "home";
+var PAGES = ["programs","courses","library","dictionary"], curView = "home";
 function routeKey(){
   var h = location.hash.replace(/^#\/?/, "");
   if (PAGES.indexOf(h) > -1) return {view:h};
