@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Al-Fiqh &amp; Islamic Studies | International Academic &amp; Research Portal</title>
+<title>Fiqh Research Library &#124; International Academic &amp; Research Portal</title>
 <meta name="description" content="Course catalogue, digital library and research resources for Al-Fiqh and Islamic Studies, in Bangla, English and Arabic.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2048%2048%22%3E%3Crect%20width=%2248%22%20height=%2248%22%20rx=%2210%22%20fill=%22%230A1D38%22/%3E%3Cg%20transform=%22translate%285%204.5%29%20scale%28.8%29%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23E3C677%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M6%2045V23Q6%2012%2024%202Q42%2012%2042%2023V45%22/%3E%3Cpath%20d=%22M12%2045V24Q12%2016%2024%208.5Q36%2016%2036%2024V45%22%20stroke-width=%221.4%22%20opacity=%22.7%22/%3E%3Cpath%20d=%22M24.0%2012.5%20L25.1%2016.2%20L28.6%2014.4%20L26.8%2017.9%20L30.5%2019.0%20L26.8%2020.1%20L28.6%2023.6%20L25.1%2021.8%20L24.0%2025.5%20L22.9%2021.8%20L19.4%2023.6%20L21.2%2020.1%20L17.5%2019.0%20L21.2%2017.9%20L19.4%2014.4%20L22.9%2016.2Z%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M24%2032c-3.5-2.2-8-2.6-12-1.6v10.6c4-1%208.5-.6%2012%201.6%203.5-2.2%208-2.6%2012-1.6V30.400c-4-1-8.500-.6-12%201.600z%22/%3E%3Cpath%20d=%22M24%2032v10.600%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fiqh Research Library">
+<meta property="og:description" content="Course catalogue, digital library and research resources for Al-Fiqh and Islamic Studies, in Bangla, English and Arabic.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Serif+Bengali:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -395,6 +402,48 @@ html:has(dialog[open]){overflow:hidden}
 .ext{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px}
 .xcard{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:28px; display:flex; flex-direction:column; gap:14px}
 #dictionary{position:relative; overflow:hidden}
+#scholars{position:relative; overflow:hidden}
+#scholars .wrap{position:relative}
+.swm{position:absolute; inset-block-start:10px; inset-inline-end:max(24px, 5vw); font-family:"Amiri",serif; font-size:clamp(9rem, 22vw, 20rem); line-height:1.1; color:var(--sacc); opacity:.09; pointer-events:none; user-select:none}
+.sstat{display:flex; align-items:baseline; gap:12px; margin:6px 0 26px}
+.sstat strong{font-family:var(--display); font-size:clamp(2.6rem, 6vw, 4rem); line-height:1; color:var(--sacc); font-weight:600; font-variant-numeric:tabular-nums}
+.sstat span{font-size:.95rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600}
+html[lang="bn"] .sstat span, html[lang="ar"] .sstat span{letter-spacing:0; text-transform:none; font-size:1.05rem}
+.stool{background:color-mix(in srgb, var(--sbg) 88%, transparent); backdrop-filter:blur(6px); padding-block:14px; margin-block-end:8px; border-block-end:1px solid var(--line)}
+@media (min-width:900px){ .stool{position:sticky; inset-block-start:72px; z-index:20} }
+.sform{display:flex; max-width:680px; border:2px solid var(--sacc); border-radius:14px; overflow:hidden; background:var(--surface)}
+.sform input{flex:1; min-width:0; font:inherit; font-size:1.2rem; padding:14px 20px; border:0; background:transparent; color:var(--ink)}
+.sform input:focus-visible{outline:none}
+.sform:focus-within{box-shadow:0 0 0 4px color-mix(in srgb, var(--sacc) 22%, transparent)}
+.sform button{flex:none; cursor:pointer; font:inherit; font-weight:700; padding:0 26px; border:0; background:var(--sacc); color:var(--on-sacc,#fff)}
+.sletters{display:flex; flex-wrap:wrap; gap:6px; margin-block-start:12px}
+.sletters button{appearance:none; font-family:"Amiri",var(--body),serif; font-size:1.3rem; line-height:1; min-width:40px; padding:8px 11px; cursor:pointer; color:var(--ink); background:transparent; border:1.5px solid var(--line); border-radius:999px}
+.sletters button:hover{border-color:var(--sacc)}
+.sletters button[aria-pressed="true"]{background:var(--sacc); border-color:var(--sacc); color:var(--on-sacc,#fff)}
+.sletters .all{font-family:var(--body); font-size:.92rem; font-weight:600; padding-inline:16px}
+.scount{color:var(--muted); margin:14px 0 4px; font-size:.95rem}
+.ssec{margin-block-start:34px}
+.shd{display:flex; align-items:center; gap:18px; margin-block-end:8px}
+.shd .gl{font-family:"Amiri",serif; font-size:3rem; line-height:1; color:var(--sacc); min-width:56px}
+.shd .gn{font-size:.85rem; color:var(--muted); font-weight:600; white-space:nowrap}
+.shd::after{content:""; flex:1; height:1px; background:linear-gradient(to right, var(--sacc), transparent); opacity:.5}
+[dir="rtl"] .shd::after{background:linear-gradient(to left, var(--sacc), transparent)}
+.slist{list-style:none; margin:0; padding:0; column-width:300px; column-gap:44px; direction:rtl}
+.slist li{break-inside:avoid; border-block-end:1px solid color-mix(in srgb, var(--line) 80%, transparent)}
+.srow{display:flex; align-items:baseline; gap:12px; padding:11px 8px; direction:rtl; text-decoration:none; color:var(--ink); border-radius:8px; transition:background .12s}
+.srow:hover, .srow:focus-visible{background:color-mix(in srgb, var(--sacc) 10%, transparent)}
+.srow .sn{font-family:"Amiri",serif; font-size:1.45rem; line-height:1.45; font-weight:700}
+.srow:hover .sn{color:var(--sacc)}
+.srow .sd{font-family:"Amiri",serif; font-size:1rem; color:var(--muted); line-height:1.4}
+.srow .go{margin-inline-start:auto; font-family:var(--body); font-size:.8rem; color:var(--sacc); opacity:0; transition:opacity .12s}
+.srow:hover .go, .srow:focus-visible .go{opacity:1}
+.sp{display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 10px; direction:ltr; justify-content:flex-end}
+.sp a{font-size:.74rem; text-decoration:none; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 9px}
+.sp a:hover{background:var(--sacc); color:var(--on-sacc,#fff); border-color:var(--sacc)}
+.sempty{color:var(--muted)}
+.ssrc{margin-block-start:40px; font-size:.88rem; color:var(--muted); max-width:70ch}
+.legal{max-width:70ch}
+.legal p{margin:0 0 16px; font-size:1.05rem; line-height:1.8}
 .dwm{position:absolute; inset-block-start:34px; inset-inline-end:max(24px, 4vw); display:flex; gap:26px; align-items:flex-start; pointer-events:none; user-select:none; color:var(--sacc); opacity:.1; font-family:var(--display); line-height:1}
 .dwm span{font-size:clamp(5rem, 12vw, 10rem)}
 .dwm span:nth-child(even){margin-block-start:44px}
@@ -402,10 +451,14 @@ html:has(dialog[open]){overflow:hidden}
 .dpanel{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:clamp(20px, 3.5vw, 38px); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:26px; max-width:980px}
 .dl{display:block; font-size:.78rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-block-end:10px}
 html[lang="bn"] .dl, html[lang="ar"] .dl{letter-spacing:0; text-transform:none; font-size:.92rem}
-.dfrom{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px}
-.dtile{appearance:none; font:inherit; cursor:pointer; text-align:center; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:18px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:4px; transition:transform .15s, border-color .15s, background .15s}
+.hdict{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px}
+.hdict .dtile{text-decoration:none; min-height:120px; background:var(--surface)}
+@media (max-width:640px){ .hdict{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.dtwo{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(20px, 4vw, 44px)}
+.dfrom{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
+.dtile{appearance:none; font:inherit; cursor:pointer; text-align:center; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:14px 10px; min-height:96px; justify-content:center; display:flex; flex-direction:column; align-items:center; gap:2px; transition:transform .15s, border-color .15s, background .15s}
 .dtile:hover{transform:translateY(-2px); border-color:var(--sacc)}
-.dtile .dg{font-family:var(--display); font-size:2rem; line-height:1.2}
+.dtile .dg{font-family:var(--display); font-size:1.8rem; line-height:1.45; height:1.45em; display:flex; align-items:center}
 .dtile .dn2{font-size:.86rem; color:var(--muted)}
 .dtile[aria-pressed="true"]{background:var(--sacc); border-color:var(--sacc); color:var(--on-sacc,#fff); box-shadow:0 10px 22px -12px var(--sacc)}
 .dtile[aria-pressed="true"] .dn2{color:inherit; opacity:.9}
@@ -420,7 +473,8 @@ html[lang="bn"] .dl, html[lang="ar"] .dl{letter-spacing:0; text-transform:none; 
 .dbig button{flex:none; cursor:pointer; font:inherit; font-weight:700; font-size:1.05rem; padding:0 32px; border:0; background:var(--sacc); color:var(--on-sacc,#fff)}
 .dvia{margin:0; font-size:.88rem; color:var(--muted); min-height:1.3em}
 .dvia.on{color:var(--sacc); font-weight:600}
-@media (max-width:640px){ .dfrom{grid-template-columns:repeat(2, minmax(0,1fr))} .dbig button{padding:0 20px} .dbig input{font-size:1.1rem; padding:15px 16px} }
+@media (max-width:720px){ .dtwo{grid-template-columns:1fr} }
+@media (max-width:640px){ .dbig button{padding:0 20px} .dbig input{font-size:1.1rem; padding:15px 16px} }
 .xcard .ar{font-family:"Amiri",serif; font-size:2.4rem; line-height:1.3; color:var(--gold-soft); direction:rtl; text-align:start}
 .btn{display:inline-block; text-align:center; font:inherit; font-size:.97rem; font-weight:600; text-decoration:none; padding:13px 22px; border-radius:8px; min-height:48px; background:var(--gold-soft); color:#0E1626; border:1.5px solid var(--gold-soft)}
 .btn:hover{filter:brightness(1.07)}
@@ -493,7 +547,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
     <a class="brand" href="#/">
       <svg class="mark" aria-hidden="true" focusable="false"><use href="#i-fiqh"/></svg>
       <span>
-        <span class="brand-t">AL-FIQH &amp; ISLAMIC STUDIES</span>
+        <span class="brand-t" data-i18n="brand_t">FIQH RESEARCH LIBRARY</span>
         <span class="brand-s" data-i18n="sub">International Academic &amp; Research Portal</span>
       </span>
     </a>
@@ -521,7 +575,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
         <li><a href="#research"><span class="mt" data-i18n="n8">Research Center</span></a></li>
         <li><a href="#fat"><span class="mt" data-i18n="n9">Fatwa &amp; Contemporary Issues</span></a></li>
         <li><a href="#jou"><span class="mt" data-i18n="n10">Journals &amp; Publications</span></a></li>
-        <li><a href="#sch"><span class="mt" data-i18n="n11">Scholars &amp; Authors</span></a></li>
+        <li><a href="#/scholars"><span class="mt" data-i18n="n11">Scholars &amp; Authors</span></a></li>
         <li><a href="#external"><span class="mt" data-i18n="n12">External Resources</span></a></li>
       </ul>
       <div class="tpick">
@@ -839,6 +893,68 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
     </div>
   </section>
 
+  <!-- ============ copyright page ============ -->
+  <section class="sect s-prog" id="copyright" data-page="copyright" aria-labelledby="h-copyright">
+    <div class="wrap">
+      <a class="crumb" href="#/"><span data-i18n="n1">Home</span></a>
+      <div class="shead">
+        <hr class="rule">
+        <h2 id="h-copyright" data-i18n="ft_copy"></h2>
+      </div>
+      <div class="legal">
+        <p data-i18n="cp1"></p>
+        <p data-i18n="cp2"></p>
+        <p data-i18n="cp3"></p>
+        <p data-i18n="cp4"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ privacy page ============ -->
+  <section class="sect s-prog" id="privacy" data-page="privacy" aria-labelledby="h-privacy">
+    <div class="wrap">
+      <a class="crumb" href="#/"><span data-i18n="n1">Home</span></a>
+      <div class="shead">
+        <hr class="rule">
+        <h2 id="h-privacy" data-i18n="ft_priv"></h2>
+      </div>
+      <div class="legal">
+        <p data-i18n="pv1"></p>
+        <p data-i18n="pv2"></p>
+        <p data-i18n="pv3"></p>
+        <p data-i18n="pv4"></p>
+        <p data-i18n="pv5"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Scholars page ============ -->
+  <section class="sect s-res" id="scholars" data-page="scholars" aria-labelledby="h-sch">
+    <div class="swm" aria-hidden="true" lang="ar">فقه</div>
+    <div class="wrap">
+      <a class="crumb" href="#/"><span data-i18n="n1">Home</span></a>
+      <div class="shead">
+        <hr class="rule">
+        <h2 id="h-sch" data-i18n="n11">Scholars &amp; Authors</h2>
+        <p data-i18n="sc_i">Jurists named in Al-Mawsu'a al-Fiqhiyya al-Kuwaitiyya, in Arabic alphabetical order. Click a name to read the biography on Shamela.</p>
+      </div>
+      <div class="sstat"><strong id="schBig">0</strong><span id="schBigL"></span></div>
+      <div class="stool">
+        <form class="sform" id="schForm" role="search">
+          <label class="sr-only" for="schQ" data-i18n="sc_ph">Search a name</label>
+          <input id="schQ" type="search" dir="rtl" autocomplete="off" data-i18n-ph="sc_ph" placeholder="Search a name">
+          <button type="submit" data-i18n="e_go">Search</button>
+        </form>
+        <div class="sletters" id="schLetters" role="group"></div>
+      </div>
+      <p class="scount" id="schCount" aria-live="polite"></p>
+      <div id="schList"></div>
+      <p class="sempty" id="schEmpty" hidden data-i18n="sc_none">No name found.</p>
+      <button class="lmore" id="schMore" type="button" hidden></button>
+      <p class="ssrc" data-i18n="sc_src">Source: Al-Mawsu'a al-Fiqhiyya al-Kuwaitiyya, Tarajim al-Fuqaha, on Shamela.</p>
+    </div>
+  </section>
+
   <!-- ============ Home: library by language ============ -->
   <section class="sect s-lib" data-page="home" aria-labelledby="hh-lib">
     <div class="wrap">
@@ -852,6 +968,23 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
         <a class="shelf" href="#/library" data-go-shelf="bn"><span class="big big-bn" lang="bn">বাংলা</span><span class="sn" data-hsn="bn"></span><span class="sg" data-i18n="l_bn">Browse Bangla books</span></a>
         <a class="shelf" href="#/library" data-go-shelf="en"><span class="big big-en" lang="en">English</span><span class="sn" data-hsn="en"></span><span class="sg" data-i18n="l_en">Browse English books</span></a>
         <a class="shelf" href="#/library" data-go-shelf="ur"><span class="big big-ur" lang="ur">اردو</span><span class="sn" data-hsn="ur"></span><span class="sg" data-i18n="l_ur">Browse Urdu books</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Home: dictionary by language ============ -->
+  <section class="sect s-dict" data-page="home" aria-labelledby="hh-dict">
+    <div class="wrap">
+      <div class="shead">
+        <hr class="rule">
+        <h2 id="hh-dict" data-i18n="dict_h">Dictionary</h2>
+        <p data-i18n="d_hi">Look up a word in Arabic, Bangla, English or Urdu. Choose the language you are searching in.</p>
+      </div>
+      <div class="hdict" id="homeDict">
+        <a class="dtile" href="#/dictionary" data-go-dict="ar"><span class="dg" lang="ar">عربي</span><span class="dn2" data-i18n="ln_ar">Arabic</span></a>
+        <a class="dtile" href="#/dictionary" data-go-dict="bn"><span class="dg" lang="bn">বাংলা</span><span class="dn2" data-i18n="ln_bn">Bangla</span></a>
+        <a class="dtile" href="#/dictionary" data-go-dict="en"><span class="dg" lang="en">English</span><span class="dn2" data-i18n="ln_en">English</span></a>
+        <a class="dtile" href="#/dictionary" data-go-dict="ur"><span class="dg" lang="ur">اردو</span><span class="dn2" data-i18n="ln_ur">Urdu</span></a>
       </div>
     </div>
   </section>
@@ -880,7 +1013,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
         <a class="rcard" id="jou" href="#">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h15a3 3 0 0 1 3 3v21H10a3 3 0 0 1-3-3z"/><path d="M12 10h9M12 15h9"/></svg>
           <h3 data-i18n="n10">Journals &amp; Publications</h3><p data-i18n="f5_d">Islamic and academic journals.</p></a>
-        <a class="rcard" id="sch" href="#">
+        <a class="rcard" id="sch" href="#/scholars">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 27c1-6 5-9 10-9s9 3 10 9"/></svg>
           <h3 data-i18n="n11">Scholars &amp; Authors</h3><p data-i18n="f6_d">Biographies of scholars and authors.</p></a>
       </div>
@@ -922,7 +1055,7 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrand">
-        <strong>AL-FIQH &amp; ISLAMIC STUDIES</strong>
+        <strong data-i18n="brand_t">FIQH RESEARCH LIBRARY</strong>
         <p data-i18n="sub">International Academic &amp; Research Portal</p>
         <p data-i18n="ft_dept">Department of Al-Fiqh and Islamic Studies</p>
       </div>
@@ -938,8 +1071,8 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
       <div>
         <h3 data-i18n="ft_policy">Policies</h3>
         <ul>
-          <li><a href="#" data-i18n="ft_copy">Copyright policy</a></li>
-          <li><a href="#" data-i18n="ft_priv">Privacy</a></li>
+          <li><a href="#/copyright" data-i18n="ft_copy">Copyright policy</a></li>
+          <li><a href="#/privacy" data-i18n="ft_priv">Privacy</a></li>
         </ul>
       </div>
     </div>
@@ -948,6 +1081,12 @@ footer a{text-decoration:none} footer a:hover{color:#fff; text-decoration:underl
 </footer>
 
 <!-- Course data from the department: Honours year 1, 2, 3, 4 and Masters -->
+<script>
+/*SCHOLARS-DATA*/
+var SCHOLARS = [["أبان بن عثمان","؟ - ١٠٥ هـ","",[30239]],["إبراهيم السرائي","؟ - كان حيًا ٧٧١ هـ","",[30545]],["إبراهيم العقباني","؟ - ٨٨٠ هـ","",[30813]],["إبراهيم اللقاني","؟ - ١٠٤١هـ","",[30495]],["إبراهيم المقدسي","؟ ـ ٥١٨ هـ","",[30461]],["إبراهيم النخعي","٤٦ - ٩٦ هـ","",[30083]],["إبراهيم الوائلي","- ١١٨٩ هـ","",[30183]],["ابن أبان","؟ - ٢٢١ هـ","",[30183]],["ابن أبي الدم","٥٨٣ - ٦٤٢ هـ","",[30894]],["ابن أبي الدنيا","٢٠٨ - ٢٨١ هـ","",[30729]],["ابن أبي أويس","؟ - ٢٢٦ هـ","",[30239]],["ابن أبي تغلب","١٠٥٧ - ١١٣٥هـ","",[30303]],["ابن أبي جمرة","؟ - ٦٩٥ هـ","",[30597]],["ابن أبي حاتم","٢٤٠ - ٣٢٧ هـ","",[30184]],["ابن أبي حازم","١٠٧ - ١٨٤هـ","",[30365]],["ابن أبي زيد","٣١٠ - ٣٨٦ هـ","",[30084]],["ابن أبي شريف","٨٢٢ - ٩٠٦ هـ","",[30240]],["ابن أبي شيبة","١٥٩ - ٢٣٥ هـ","",[30184]],["ابن أبي عاصم","٢٠٦ - ٢٨٧ وقيل ٢٨٩ هـ","",[30184]],["ابن أبي لُبابة","؟ - ١٢٧هـ","",[30496]],["ابن أبي ليلى","٧٤ - ١٤٨ هـ","",[30084]],["ابن أبي مليكة","؟ - ١١٧ ويقال ١١٨ هـ","",[30185]],["ابن أبي موسى","٣٤٥ - ٤٢٨ هـ","",[30084]],["ابن أبي نجيح","؟ - ١٣١ هـ","",[30683]],["ابن أبي هريرة","؟ - ٣٤٥ هـ","",[30546]],["ابن الأثير","٥٤٤ - ٦٠٦ هـ","",[30185]],["ابن الإخوة","٦٤٨ - ٧٢٩ هـ","",[30814]],["ابن الأنباري","٢٧١ - ٣٢٨ هـ","",[31133]],["ابن التركماني","٦٨٣ - ٧٥٠ هـ","",[30086]],["ابن التين","؟ - ٦١١هـ","",[30366]],["ابن الجزري","٧٥١ - ٨٣٣هـ","",[30303]],["ابن الجوزي","٥٠٨ - ٥٩٧ هـ","",[30186]],["ابن الجوزي (الابن)","٥٨٠ - ٦٥٦ هـ","",[31234]],["ابن الحاج","؟ - ٧٣٧ هـ","",[30242]],["ابن الحاجب","٥٩٠ - ٦٤٦ هـ","",[30087]],["ابن الحارث","؟ - بعد ٣٦٦ هـ","",[30775,30776]],["ابن الرفعة","٦٤٥ - ٧١٠ هـ","",[30463]],["ابن الزركشي","؟ - ٧٣٣ هـ","",[31135]],["ابن السكن","؟ - ٣٥٣ هـ","",[30188]],["ابن السمعاني","٤٢٦ - ٤٨٩ هـ","",[30091]],["ابن السني","؟ - ٣٦٤ هـ","",[30245]],["ابن السيد البطليوسي","٤٤٤ - ٥٢١ هـ","",[30188]],["ابن الشاط","٦٤٣ - ٧٢٣ هـ","",[30602]],["ابن الشحنة","٨٥١ - ٩٢١ هـ","",[30245]],["ابن الصائغ","؟ - ٤٨٦ هـ","",[30550]],["ابن الصباغ","٤٠٠ - ٤٧٧ هـ","",[30246]],["ابن الصلاح","٥٧٧ - ٦٤٣ هـ","",[30093]],["ابن العراقي","٧٦٢ - ٨٢٦ هـ","",[30191]],["ابن العربي","٤٦٨ - ٥٤٣ هـ","",[30095]],["ابن العطار","٠ ٣٣ - ٣٩٩ هـ","",[30734]],["ابن العماد","٨٢٥ - ٨٨٧ هـ","",[30647]],["ابن الغرس","٨٣٣ - ٨٩٤ هـ","",[30096]],["ابن الفرج","٤٩٠ - ٥٥١ هـ","",[30898]],["ابن الفرس","٥٢٤ - ٥٩٧ هـ","",[30898]],["ابن القاسم","١٣٣ - ١٩١ هـ","",[30097]],["ابن القاضي","","(٩٦٠ - ١٠٢٥ هـ)",[31237]],["ابن القصار","؟ - ٣٩٨ هـ","",[30437]],["ابن القطان","؟ - ٦٢٨ هـ","",[30899]],["ابن القيم","٦٩١ - ٧٥١ هـ","",[30099]],["ابن اللباد","٢٥٠ - ٣٣٣ هـ","",[30605]],["ابن الماجشون","٢١٢ هـ","",[30100]],["ابن المبارك","١١٨ - ١٨١ هـ","",[30193]],["ابن المقري","٧٥٥ - ٨٣٧ هـ","",[30101]],["ابن المنذر","٢٤٢ - ٣١٩ هـ","",[30102]],["ابن المنيّر","٦٢٠ - ٦٨٣ هـ","",[30555]],["ابن المواز","١٨٠ - ٢٦٩ وقيل ٢٨١ هـ","",[30193]],["ابن الهمام","٧٩٠ - ٨٦١ هـ","",[30103]],["ابن الهندي","٣٢٠ - ٣٩٩ هـ","",[30194]],["ابن بحينة","؟ - ٥٦ هـ","",[30814]],["ابن بدران","؟ - ١٣٤٦ ه","",[30241]],["ابن برهان","؟ - ٧٣٨هـ","",[30496]],["ابن بشير","كان حيا ٥٢٦ هـ","",[30403]],["ابن بطال","- ٤٤٩ هـ","",[30085]],["ابن بطة","٣٠٤ - ٣٨٧ هـ","",[30085]],["ابن بكير","١٥٣ وعند البعض ١٥٤ - ٢٣١ وعند البعض الآخر ٢٣٢ هـ","",[30085]],["ابن بنت الشافعي","٢٠٠ - ٢٧٠ هـ","",[31233]],["ابن تميم","؟ -؟","",[30547]],["ابن تيمية","٦٦١ - ٧٢٨ هـ","",[30086]],["ابن جريج","٨٠ - ١٥٠ هـ","",[30086]],["ابن جزي المالكي","٦٩٣ - ٧٤١ هـ","",[30087]],["ابن جماعة","٦٩٤ - ٧٦٧ هـ","",[30242]],["ابن جماعة","٧٢٥ - ٧٩٠ هـ","",[30241]],["ابن حامد","؟ - ٤٠٣ هـ","",[30186]],["ابن حبان","؟ - ٣٥٤ هـ","",[30187]],["ابن حبيب","١٨٤ - ٢٣٨ هـ","",[30087]],["ابن حجر العسقلاني","٧٧٣ - ٨٥٢ هـ","",[30187]],["ابن حجر الهيتمي","٩٠٩ - ٩٧٣ هـ","",[30088]],["ابن حزم","٣٨٤ - ٤٥٦ هـ","",[30088]],["ابن حكم","٤٨٤ - ٥٦٧ هـ","",[30731]],["ابن حكيم","٤٨٤ - ٥٦٧ هـ","",[30600]],["ابن حمدان","٦٠٣ - ٦٩٥ هـ","",[30601]],["ابن حمدون","٥٨٠ - ٦٥١ هـ","",[30497]],["ابن خزيمة","٢٢٣ - ٣١١ هـ","",[30434]],["ابن خلاد","؟ - ١٢٩هـ","",[30645]],["ابن خلدون","٧٣٢ - ٨٠٨هـ","",[30366]],["ابن خويز منداد","؟ - ٣٩٠ هـ","",[30435]],["ابن دحيَة","٥٤٤ - ٦٣٣ هـ","",[30548]],["ابن دقيق العيد","٦٢٥ - ٧٠٢هـ","",[30304]],["ابن راشد","كان حيا ٧٣١ هـ","",[30089]],["ابن رجب","٧٣٦ - ٨٩٥ هـ","",[30089]],["ابن رزين","٦٤٩ - ٧١٠ هـ","",[30645]],["ابن رستم","؟ - ٢١١هـ","",[30338]],["ابن رسلان","٧٧٣ - ٨٤٤هـ","",[30367]],["ابن رشد (الجد)","٤٥٠ - ٥٢٠ هـ","",[30090]],["ابن رشد (الحفيد)","٥٢٠ - ٥٩٥","",[30090]],["ابن زَرْب","٣١٧ - ٣٨١هـ","",[30404]],["ابن زرقون","٥٠٢ - ٥٨٦ هـ","",[30243]],["ابن زنجويه","١٨٠ - ٢٤٧، وقيل ٢٥١ هـ","",[30732]],["ابن زياد","٢٣٤ - ٣١٩ هـ","",[30244]],["ابن سحنون","٢٠٢ - ٢٥٦ هـ","",[30244]],["ابن سُرَاقة","٥٩٢ - ٦٦٢هـ","",[30368]],["ابن سريج","٢٤٩ - ٣٠٦ هـ","",[30091]],["ابن سماعة","١٣٠ - ٢٣٣ هـ","",[30244]],["ابن سيد الناس","٦٧١ - ٧٣٤ هـ","",[30189]],["ابن سيرين","٣٣ - ١١٠ هـ","",[30091]],["ابن شاس","٦١٦ هـ","",[30092]],["ابن شاقلا","؟ - ٣٦٩هـ","",[30405]],["ابن شاهين","٢٩٧ - ٣٨٥ هـ","",[30189]],["ابن شبرمة","٧٢ - ١٤٤ هـ","",[30190]],["ابن شعبان","؟ - ٣٥٥ هـ","",[30435]],["ابن شعبان","٣٥٥ هـ","",[30092]],["ابن شيطا","٣٧٠ - ٤٠٥هـ","",[30305]],["ابن عابدين","١١٩٨ - ١٢٥٢ هـ","",[30093]],["ابن عاشر","٩٩٠ - ١٠٤٠ هـ","",[30816]],["ابن عامر","٨ - ١١٨هـ","",[30305]],["ابن عباس","٣ ق هـ - ٦٨ هـ","",[30094]],["ابن عبد البر","٣٦٨ - ٤٦٣ هـ","",[30190]],["ابن عبد الحكم","١٥٥ - ٢١٤ هـ","",[30094]],["ابن عبد الحكم","١٨٢ - ٢٦٨ هـ","",[30246]],["ابن عبد السلام","- ٧٤٩ هـ","",[30095]],["ابن عبدوس","٢٠٢ - ٢٦٠ هـ","",[30095]],["ابن عدلان","٦٦٣ - ٧٤٩هـ","",[30339]],["ابن عدي","٢٧٧ - ٣٦٥ هـ","",[30247]],["ابن عرفة","٧١٦ - ٨٠٣ هـ","",[30095]],["ابن عساكر","٤٩٩ - ٥٧١ هـ","",[30247]],["ابن عطية","٤٨١ وقيل ٤٨٠ - ٥٤٢ هـ وقيل غير ذلك","",[30191]],["ابن عفريس","؟ - ٣٦٢ هـ","",[30248]],["ابن عقيل","٤٣١ - ٥١٣ هـ","",[30192]],["ابن عقيل الحنبلي","٤٣١ - ٥١٣ هـ","",[30248]],["ابن علاّن","٩٩٦ - ١٠٥٧هـ","",[30306,30499]],["ابن علية","١١٠ - ١٩٣ هـ","",[30192]],["ابن عمر","١٠ ق هـ - ٧٣ هـ","",[30096]],["ابن عيينة","؟ - ١٩٨هـ","",[30406]],["ابن غازي","٨٤١ - ٩١٩هـ","",[30500]],["ابن فرحون","٧١٩ - ٧٩٩ هـ","",[30097]],["ابن فورك","- ٤٠٦ هـ","",[30097]],["ابن قاسم العبادي","- ٦٩٤ هـ","",[30098]],["ابن قاسم الغزي","٨٥٩ - ٩١٨هـ","",[30098]],["ابن قاضي سماوة","؟ - ٨٢٣ هـ","",[30551]],["ابن قتيبة","٢١٣ - ٢٧٦ هـ","",[30249]],["ابن قدامة","- ٦٢٠ هـ","",[30099]],["ابن قدامة","٥٩٧ - ٦٨٢ هـ","",[30465]],["ابن قيم الجوزية","٦٩١ - ٧٥١ هـ","",[30552]],["ابن كثير","٧٠١ - ٧٧٤ هـ","",[30406]],["ابن كثير","٧٥٩ - ٨٠٣هـ","",[30306]],["ابن كج","؟ - ٤٠٥هـ","",[30501]],["ابن كمال باشا","؟ - ٩٤٠ ه","",[30250]],["ابن كنان","١٠٧٤ - ١١٥٣ هـ","",[30250]],["ابن كنانة","؟ - ٢٨٦، وقيل ٢٨٥ هـ","",[30553]],["ابن لبابة","- ٣٣٦ هـ","",[30100]],["ابن لبابة","٢٢٦ - ٣١٤ هـ","",[30100]],["ابن ماجه","٢٠٩ - ٢٧٣ هـ","",[30101]],["ابن محرز","٥٦٩ - ٦٥٥ هـ","",[30648]],["ابن مردويه","٣٢٣ - ٤١٠ هـ","",[30779]],["ابن مفلح","٧١٠ وقيل ٧١٢ - ٧٦٣هـ","",[30307]],["ابن مفلح","٨١٥ - ٨٨٤ هـ","",[30101]],["ابن منصور","؟ - ٧٣٦ هـ","",[30407]],["ابن منظور","٦٣٠ - ٧١١ هـ","",[30251]],["ابن ناجي","؟ - ٨٣٧هـ","",[30370]],["ابن نافع","؟ - ١٨٦ هـ","",[30251]],["ابن نجيم","- ١٠٠٥ هـ","",[30103]],["ابن نجيم","- ٩٧٠ هـ","",[30102]],["ابن نصر الله","٧٦٥ - ٨٤٤هـ","",[30503]],["ابن هارون","؟ - ٩٥١ هـ","",[30819]],["ابن هاني","؟ ـ ٢٦٥ هـ","",[30466]],["ابن هبيرة","٤٩٩ - ٥٦٠ هـ","",[30103]],["ابن هلال","؟ - ٧٩٥ هـ","",[30820]],["ابن وضاح","١٩٩ - ٢٨٦ هـ","",[30606]],["ابن وهب","١٢٥ - ١٩٧ هـ","",[30104]],["ابن وهبان","؟ - ٧٦٨ هـ","",[30194]],["ابن وهبان","٧٢٦ - ٧٦٨ هـ","",[30607]],["ابن يونس","٨١٣ - ٨٧٨ هـ","",[30503]],["أبو إبراهيم","٢٥٧ - ٣٥٢ هـ","",[30556]],["أبو إسحاق الأسفراييني","- ٤١٨ هـ","",[30104]],["أبو الأحوص","؟ - ٢٧٩هـ","",[30370]],["أبو البختري","؟ - ٨٢ هـ","",[30438]],["أبو البركات الحارثي","٤٨٦ هـ - ٥٦٢ هـ","",[31138]],["أبو البركات المدايني","٥٧٠ - ٦٦٧ هـ","",[30901]],["أبو البقاء","- ١٠٩٤ هـ","",[30104]],["أبو الحسن الأبياري (٥٥٧ - ٦١٨ هـ) وعند البعض","٥٥٩ - ٦١٦ هـ","",[30195]],["أبو الحسن التميمي","؟ - ٤٢٣هـ","",[30372]],["أبو الحسن السخاوي","٥٥٨ - ٦٤٣هـ","",[30309]],["أبو الحسن القابسي","٣٢٤ - ٤٠٣ هـ","",[30902]],["أبو الحسن المغربي","؟ - ١١٩٩هـ","",[30253]],["أبو الحسن بن المرزبان","؟ - ٣٦٦ هـ","",[30254]],["أبو الحسن علي بن المفضل المقدسي","٥٤٤ - ٦١١ هـ","",[30688]],["أبو الحسين البصري","؟ - ٤٣٦ هـ","",[30689]],["أبو الحسين البصري","؟ - ٤٣٦هـ","",[30372]],["أبو الحسين المعتزلي","؟ - ٤٣٦ هـ","",[30254]],["أبو الحويرث","؟ - ١٢٨، وقيل ١٣٢ هـ","",[30737]],["أبو الخطاب","٤٣٢ هـ","",[30107]],["أبو الخير الأصبهاني","٥٠٠ - ٥٦٨هـ","",[30311]],["أبو الدرداء (؟ - ٣٢ هـ","","",[30254]],["أبو الزبير المكي","؟ - ١٢٨هـ","",[30342]],["أبو الزِّناد","٦٥ - ١٣١هـ","",[30342]],["أبو السعود","٨٩٨ - ٩٨٢ هـ","",[30255]],["أبو السنابل بن بعكك","؟ - قبل ١١٠هـ","",[30903]],["أبو الطيب الطبري","٣٤٨ - ٤٥٠هـ","",[30373]],["أبو العالية","؟ - ٩٠","",[30374]],["أبو العشراء الدارمي","؟ -؟","",[30558]],["أبو الفتح النيسابوري","٤٨٩ - ٥٥٢ هـ","",[30198]],["أبو الفرج الدارمي","؟ - ٤٤٨ هـ","",[31141]],["أبو الفرج السرخسي","٤٣٢ - ٤٩٤هـ","",[30505]],["أبو الفرج المقدسي (؟ - ٤٨٦ هـ) .","","",[31241]],["أبو القاسم","؟ - ٣٣٦، وقيل ٣٢٦هـ","",[30313]],["أبو الليث","٣٧٣ هـ","",[30110]],["أبو المليح","؟ - ٩٨ وقيل ١٠٨ هـ","",[30740]],["أبو الهياج الأسدي","؟ -؟","",[30610]],["أبو أمامة الباهلي","؟ - ٨١ هـ","",[30252]],["أبو أيوب الأنصاري","؟ - ٥٢هـ","",[30371]],["أبو بردة","؟ - ١٠٣ هـ","",[30194]],["أبو بُردة بن نيار","؟ - ٤٥ هـ وقيل غير ذلك","",[30439]],["أبو بكار الحكم بن فروخ","؟ -؟","",[31139]],["أبو بكر الآجري","؟ - ٣٦٠ هـ","",[30821]],["أبو بكر الإسكاف","؟ - ٣٣٣هـ","",[30308]],["أبو بكر البختري","؟ - ٢٠٠ هـ","",[30649,30651]],["أبو بكر البلخي","كان حيًّا ٤٦٩هـ","",[30308]],["أبو بكر الصديق","٥١ ق هـ - ١٣ هـ","",[30105]],["أبو بكر بن محمد","؟ - ١٢٠ هـ وقيل غير ذلك","",[30195]],["أبو بكر عبد الرحمن","- ٩٤ هـ","",[30105]],["أبو بكر عبد العزيز (غلام الخلال)","٢٨٥ - ٣٦٣ هـ","",[30105]],["أبو بكرة","؟ - ٥٢ه","",[30341]],["أبو ثعلبة الخشني","؟ - ٧٥ هـ","",[31239]],["أبو ثور","١٧٠ - ٢٤٠ هـ","",[30106]],["أبو جحيفة","؟ ـ ٦٤ هـ","",[30467]],["أبو جعفر الهندواني","؟ - ٣٦٢هـ","",[30309]],["أبو جعفر بن الزبير","٦٢٧ - ٧٠٨ هـ","",[30687]],["أبو حاتم القزويني","؟ - ٤١٤ هـ","",[30557]],["أبو حازم (؟ - ١٤٠هـ) .","","",[30253]],["أبو حفص","","",[30309]],["أبو حفص العكبري","٣٣٩ وقيل ٣٢٩ هـ","",[30106]],["أبو حميد الساعدي (؟ - ٦٠ وقيل","","بضع وخمسين)",[30408]],["أبو حنيفة","٨٠ - ١٥٠ هـ","",[30106]],["أبو حيان الأندلسي","٦٥٤ - ٧٤٥هـ","",[30310]],["أبو خلف الطبري","؟ - ٤٧٠هـ","",[30310]],["أبو خيثمة (١٦٠ - ٢٣٤ هـ) .","","",[31140]],["أبو داود","٢٠٢ - ٢٧٥ هـ","",[30107]],["أبو ذر","؟ - ٣٢ هـ","",[30196]],["أبو ذر الهروي","؟ - ٤٣٤ أو ٤٣٥ هـ وقيل غير ذلك","",[30196]],["أبو رافع","؟ - ٣٥ هـ","",[30255]],["أبو ريحانة","؟ -؟","",[30373]],["أبو زُرْعَة الرازي","٢٠٠ - ٢٦٤ هـ","",[30691]],["أبو زيد","٣٠١ - ٣٧١ هـ","",[30468]],["أبو زيد الأنصاري (؟ -؟","","",[30196]],["أبو زيد الفاسي","١٠٤٠ - ١٠٩٦ هـ","",[30903]],["أبو سعيد الخدري","ـ ٧٤ هـ","",[30107]],["أبو سلمة بن عبد الرحمن","؟ - ٩٤ هـ","",[30198]],["أبو سليمان الجوزجاني","؟ - بعد ٢٠٠هـ","",[30256]],["أبو سهل","كان حيًا قبل ١٨٩ هـ","",[30256]],["أبو شامة","٥٩٩ - ٦٦٥هـ","",[30311]],["أبو شجاع","؟ -؟","",[30469]],["أبو طالب","؟ - ٢٤٤ هـ","",[30256]],["أبو طاهر الدباس","لم نعثر على تاريخ وفاته","",[30108]],["أبو طلحة","٣٦ ق هـ - ٤٣٤ هـ","",[30257]],["أبو عبيد","١٥٧ ـ ٢٢٤ هـ","",[30108]],["أبو عبيدة بن الجراح","٤٠ ق هـ - ١٨ هـ","",[30198]],["أبو عثمان الحيري","٢٣٠ - ٢٩٨ هـ","",[30441]],["أبو عصمة","ـ ١٧٣ هـ","",[30109]],["أبو علي ابن أبي هريرة","؟ - ٣٤٥هـ","",[30343]],["أبو علي الجبائي","٢٣٢ -؟","",[30374]],["أبو علي السنجي","؟ - ٤٢٧ وقيل ٤٣٠ هـ","",[30257]],["أبو علي الطبري","ـ ٣٥٠ هـ","",[30109]],["أبو عمرو الداني","٣٧١ - ٤٤٤هـ","",[30312]],["أبو عوانة","٢٣٠ - ٣١٦هـ","",[30312]],["أبو قتادة","؟ - ٣٨ هـ","",[30198]],["أبو قلابة","ـ ١٠٤ وقيل ١٠٧ هـ","",[30109]],["أبو مالك الأشعري","؟ -؟","",[30506]],["أبو محذورة","؟ - ٥٨ هـ، وقيل ٦٠ هـ","",[30559]],["أبو مرثد الغنوي","؟ - ١٢ هـ","",[30739]],["أبو مسعود","؟ - ٤٠ هـ","",[30258]],["أبو مسعود البدري","؟ - ٤٠هـ","",[30375]],["أبو مطيع","؟ - ١٩٩هـ","",[30409]],["أبو موسى الأشعري","٢١ ق هـ - ٤٤ هـ","",[30110]],["أبو نصر البلخي","ـ ٣٠٥ هـ","",[30111]],["أبو نضرة","؟ - ١٠٨ وقيل ١٠٩ هـ","",[30560]],["أبو نعيم","٢٤٢ - ٣٢٣ هـ","",[30741]],["أبو هريرة","٢١ ق هـ ٥٩ هـ","",[30111]],["أبو هلال العسكري","؟ - ٣٩٥هـ","",[30376]],["أبو وائل","١ - ٨٢ هـ وقيل غير ذلك","",[30343]],["أبو واقد الليثي","؟ - ٦٨ وقيل ٧٥هـ","",[30344]],["أبو يوسف","ـ ١٨١ هـ","",[30111]],["الأُبَي المالكي","؟ - ٨٢٧ هـ","",[30441]],["أبي بن كعب","؟ - ٢١ هـ","",[30259]],["الأتاسي","١٢٥٣ - ١٣٢٦ هـ","",[30259]],["الإتقاني","٦٨٥ - ٧٥٨ هـ","",[30198]],["الأثرم","- ٢٦١ هـ","",[30112]],["الآجري","؟ - ٣٦٠ هـ","",[30893]],["الأجهوري","٩٦٧ - ١٠٦٦ هـ","",[30112]],["أحمد","١٦٤ - ٢٤١ هـ","",[30112]],["أحمد أبو القاسم البلخي","؟ - ٣٢٦ وعند البعض ٣٣٦ هـ","",[30199]],["أحمد البشبيشي","١٠٤٠ - ١٠٩٦ هـ","",[30199]],["أحمد الحراني","٦٣١ - ٦٩٥ هـ","",[30905]],["أحمد بن أبي أحمد","؟ - ٣٣٥","",[30259]],["أحمد بن محمد المنقور التميمي","؟ - ١١٢٥هـ","",[30508]],["أحمد بن محمد بن الجزري","٧٨٠ -؟","",[30507]],["الأخوان","","",[30470]],["الأذرعي","٧٠٨ - ٧٨٣ هـ","",[30113]],["الأرموي","؟ - ٩٣١ هـ","",[30260]],["الأزرقي","؟ - نحو ٢٥٠ هـ","",[30742]],["الأزهري","٢٨٢ - ٣٧٠ هـ","",[30113]],["أسامة بن زيد","٧ق هـ - ٥٤هـ","",[30314]],["أسامة بن شريك","؟ -؟","",[30561]],["الإسبيجابي","؟ ـ ٤٨٠ هـ","",[30471]],["إسحاق بن راهويه","١٦١ - ٢٣٨ هـ","",[30113]],["إسحاق بن منصور","؟ ـ ٢٥١ هـ","",[30471]],["الإسفراييني","٣٤٤ - ٤٠٦ هـ","",[30114]],["أسماء بن يزيد","؟ - نحو ٣٠ هـ","",[30652]],["أسماء بنت أبي بكر","٧٣ هـ","",[30114]],["إسماعيل بن الحسين الزاهد","؟ - ٤٠٢ هـ","",[31242]],["إسماعيل بن حماد","؟ - ٢١٢ هـ","",[30561]],["إسماعيل بن عياش","١٠٦ - ١٨٢هـ","",[30411]],["الإسنوي","٧٠٤ - ٧٧٢ هـ","",[30260]],["الأسود (؟ - ٧٥ هـ) .","","",[30612]],["الأسود بن عامر","؟ - ٢٠٨ هـ","",[30693]],["أسيد بن حُضَير","؟ - ٢٠ هـ","",[30442]],["الأشعث بن قيس","٢٣ق هـ - ٤٠هـ","",[30411]],["الأشعري","٢٦٠ - ٣٢٤ هـ","",[30114]],["أشهب","١٤٥ - ٢٠٤ هـ","",[30115]],["أصبغ","- ٢٢٥ هـ","",[30115]],["الإصطخري","٢٤٤ - ٣٢٨ هـ","",[30115]],["أفضل الدين الخونجي","٥٩٠ - ٦٤٦ هـ","",[30261]],["الآلوسي","١٢١٧ - ١٢٧٠هـ","",[30337]],["أم الدرداء","توفيت في خلافة عثمان رضي الله عنه","",[30200]],["أم حبيبة","؟ - ٤٤ وعند البعض ٤٢ هـ","",[30200]],["أم سلمة","- ٥٩ هـ","",[30116]],["أم عطية","؟ -؟","",[30509]],["أم هانئ (ماتت في خلافة معاوية)","","",[30201]],["إمام الحرمين","٤١٩ - ٤٧٨ هـ","",[30261]],["الآمدي","٥٥١ - ٦٣١ هـ","",[30083]],["الأمير","١١٥٤ - ١٢٣٢هـ","",[30510]],["أمير باد شاه","؟ - حوالي ٩٨٧ هـ","",[30694]],["أنس بن مالك","١٠ ق هـ - ٩٣ هـ","",[30201]],["الأوزاعي","٨٨ - ١٥٧ هـ","",[30116]],["إياس بن سلمة","؟ - ١١٩ هـ","",[30262]],["إياس بن معاوية","٤٦ - ١٢٢ هـ","",[30116]],["أيمن بن أم أيمن","؟ -؟","",[30654]]];
+var SCH_PARTS = [30083, 30183, 30239, 30303, 30337, 30365, 30403, 30433, 30461, 30495, 30545, 30597, 30643, 30683, 30729, 30775, 30813, 30859, 30893, 30927, 30963, 31001, 31037, 31061, 31093, 31133, 31163, 31199, 31233, 31265, 31305, 31348, 31388, 31434, 31494, 31540, 31580, 31638, 31686, 31740, 31784, 31816, 31850, 31888, 31922];
+/*END-SCHOLARS-DATA*/
+</script>
 <script>
 /* ===== কোর্স ও বই =====
    প্রতিটি কোর্স: n = ইংরেজি নাম, a = আরবি নাম (সিলেবাসের তালিকা অনুযায়ী), code, m = নম্বর, cr = ক্রেডিট, h = ক্লাস ঘণ্টা
@@ -1063,7 +1202,7 @@ var T = {
   title:["Al-Fiqh & Islamic Studies | International Academic & Research Portal","আল-ফিকহ ও ইসলামিক স্টাডিজ | আন্তর্জাতিক একাডেমিক ও গবেষণা পোর্টাল","الفقه والدراسات الإسلامية | البوابة الأكاديمية والبحثية الدولية"],
   skip:["Skip to content","মূল অংশে যান","تخطَّ إلى المحتوى"],
   sub:["International Academic & Research Portal","আন্তর্জাতিক একাডেমিক ও গবেষণা পোর্টাল","البوابة الأكاديمية والبحثية الدولية"],
-  util_uni:["Islamic Arabic University","ইসলামি আরবি বিশ্ববিদ্যালয়","الجامعة الإسلامية العربية"],
+  util_uni:["Islamic Arabic University \u00b7 Department of Al-Fiqh and Islamic Studies","ইসলামি আরবি বিশ্ববিদ্যালয় \u00b7 আল-ফিকহ ও ইসলামিক স্টাডিজ বিভাগ","الجامعة الإسلامية العربية \u00b7 قسم الفقه والدراسات الإسلامية"],
   aria_lang:["Language","ভাষা","اللغة"], aria_theme:["Theme","থিম","المظهر"], aria_nav:["Main","প্রধান মেনু","القائمة الرئيسية"],
   th_light:["Light","লাইট","فاتح"], th_dark:["Dark","ডার্ক","داكن"], th_sepia:["Sepia","সেপিয়া","سيبيا"],
   menu:["Menu","মেনু","القائمة"],
@@ -1074,7 +1213,8 @@ var T = {
   n9:["Fatwa & Contemporary Issues","ফতোয়া ও সমসাময়িক বিষয়","الفتاوى والقضايا المعاصرة"],
   n10:["Journals & Publications","জার্নাল ও প্রকাশনা","المجلات والمنشورات"], n11:["Scholars & Authors","আলেম ও লেখক","العلماء والمؤلفون"],
   n12:["External Resources","বাহ্যিক রিসোর্স","مصادر خارجية"],
-  h1:["Department of Al-Fiqh and Islamic Studies","আল-ফিকহ ও ইসলামিক স্টাডিজ বিভাগ","قسم الفقه والدراسات الإسلامية"],
+  brand_t:["FIQH RESEARCH LIBRARY","ফিকহ রিসার্চ লাইব্রেরি","مكتبة أبحاث الفقه"],
+  h1:["FIQH RESEARCH LIBRARY","ফিকহ রিসার্চ লাইব্রেরি","مكتبة أبحاث الفقه"],
   lead:["Course catalogue, digital library and research resources in Bangla, English and Arabic.","বাংলা, ইংরেজি ও আরবিতে কোর্স ক্যাটালগ, ডিজিটাল লাইব্রেরি ও গবেষণা রিসোর্স।","دليل المقررات والمكتبة الرقمية والمصادر البحثية بالبنغالية والإنجليزية والعربية."],
   cta1:["Browse courses","কোর্স দেখুন","تصفّح المقررات"], cta2:["Open the library","লাইব্রেরি খুলুন","افتح المكتبة"],
   cta3:["Explore research","গবেষণা দেখুন","استكشف البحوث"], cta4:["See the links","লিংক দেখুন","عرض الروابط"],
@@ -1137,6 +1277,7 @@ var T = {
   d_i:["Choose a dictionary and type a word. The search opens on that dictionary's own website. This portal does not keep its own word meanings.","একটি অভিধান বেছে শব্দ লিখুন। খোঁজা ওই অভিধানের নিজস্ব ওয়েবসাইটে খুলবে। এই পোর্টালের নিজস্ব শব্দার্থ নেই।","اختر قاموسًا واكتب كلمة. يفتح البحث في موقع القاموس نفسه. لا يحتفظ هذا الموقع بمعاني الكلمات بنفسه."],
   ln_ar:["Arabic","আরবি","العربية"], ln_bn:["Bangla","বাংলা","البنغالية"], ln_en:["English","ইংরেজি","الإنجليزية"], ln_ur:["Urdu","উর্দু","الأردية"],
   d_ph:["Type a word","একটি শব্দ লিখুন","اكتب كلمة"],
+  d_hi:["Look up a word in Arabic, Bangla, English or Urdu. Choose the language you are searching in.","আরবি, বাংলা, ইংরেজি বা উর্দুতে শব্দ খুঁজুন। যে ভাষায় খুঁজবেন সেটি বেছে নিন।","ابحث عن كلمة بالعربية أو البنغالية أو الإنجليزية أو الأردية. اختر لغة البحث."],
   d_fromL:["Search in","যে ভাষায় খুঁজবেন","ابحث بلغة"], d_toL:["Meaning in","অর্থ দেখুন","المعنى بلغة"], d_via:["Searches on {s}","{s}-এ খোঁজা হবে","يبحث في {s}"],
   d_bnonly:["Type a Bangla word.","একটি বাংলা শব্দ লিখুন।","اكتب كلمة بالبنغالية."],
   e_h:["Qur'an and Hadith","কুরআন ও হাদিস","القرآن والحديث"],
@@ -1146,6 +1287,19 @@ var T = {
   e_go:["Search","খুঁজুন","بحث"],
   ft_dept:["Department of Al-Fiqh and Islamic Studies","আল-ফিকহ ও ইসলামিক স্টাডিজ বিভাগ","قسم الفقه والدراسات الإسلامية"],
   ft_explore:["Explore","দেখুন","استكشف"], ft_policy:["Policies","নীতিমালা","السياسات"],
+  cp1:["This is not the official website of Islamic Arabic University. It is a study portal for the Department of Al-Fiqh and Islamic Studies. Its content is entered from the department and from reliable sources.","এটি ইসলামি আরবি বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়। এটি আল-ফিকহ ও ইসলামিক স্টাডিজ বিভাগের একটি অধ্যয়ন-পোর্টাল। এর বিষয়বস্তু বিভাগ ও নির্ভরযোগ্য উৎস থেকে নেওয়া।","هذا ليس الموقع الرسمي للجامعة الإسلامية العربية. هو بوابة دراسية لقسم الفقه والدراسات الإسلامية، ومحتواه مأخوذ من القسم ومن مصادر موثوقة."],
+  cp2:["The Digital Library lists book titles and authors taken from the department's course syllabus. The portal does not store or publish the full text of any book. Where a read or download link is shown, it points to the website that holds the file.","ডিজিটাল লাইব্রেরিতে বিভাগের কোর্স সিলেবাস থেকে নেওয়া বইয়ের নাম ও লেখকের নাম তালিকাভুক্ত। পোর্টাল কোনো বইয়ের পূর্ণ পাঠ সংরক্ষণ বা প্রকাশ করে না। পড়া বা ডাউনলোডের লিংক থাকলে তা ফাইলটি যে ওয়েবসাইটে আছে সেখানে নিয়ে যায়।","تعرض المكتبة الرقمية عناوين الكتب وأسماء مؤلفيها المأخوذة من مقررات القسم. لا يخزّن الموقع نص أي كتاب كاملًا ولا ينشره. وأي رابط قراءة أو تنزيل يشير إلى الموقع الذي يحتوي الملف."],
+  cp3:["All books, texts and trademarks belong to their authors, publishers and owners. Names and titles are used only to identify the works.","সব বই, লেখা ও ট্রেডমার্কের অধিকার তাদের লেখক, প্রকাশক ও মালিকের। নাম ও শিরোনাম শুধু রচনা চেনানোর জন্য ব্যবহৃত।","جميع الكتب والنصوص والعلامات التجارية ملك لمؤلفيها وناشريها وأصحابها. وتُستخدم الأسماء والعناوين للتعريف بالمصنفات فقط."],
+  cp4:["Qur'an, Hadith and dictionary searches open on other websites. The content there follows the rules of those websites.","কুরআন, হাদিস ও অভিধানের খোঁজা অন্য ওয়েবসাইটে খোলে। সেখানকার বিষয়বস্তু ওই ওয়েবসাইটের নিজস্ব নিয়ম অনুযায়ী।","تُفتح عمليات البحث في القرآن والحديث والقواميس في مواقع أخرى، ومحتواها يخضع لقواعد تلك المواقع."],
+  pv1:["This portal is a static website. It has no accounts, no forms that send information to us and no database.","এই পোর্টাল একটি স্ট্যাটিক ওয়েবসাইট। এতে কোনো অ্যাকাউন্ট নেই, আমাদের কাছে তথ্য পাঠানোর কোনো ফর্ম নেই এবং কোনো ডেটাবেস নেই।","هذا الموقع ثابت. ليس فيه حسابات ولا نماذج ترسل إلينا معلومات ولا قاعدة بيانات."],
+  pv2:["Your chosen language and theme are saved only in your own browser so the site can remember them. They are not sent anywhere. Clearing your browser data removes them.","আপনার বেছে নেওয়া ভাষা ও থিম শুধু আপনার নিজের ব্রাউজারে জমা থাকে, যাতে সাইট মনে রাখতে পারে। এগুলো কোথাও পাঠানো হয় না। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যায়।","تُحفظ اللغة والمظهر اللذان تختارهما في متصفحك فقط ليتذكرهما الموقع. ولا يُرسلان إلى أي جهة. ويؤدي مسح بيانات المتصفح إلى إزالتهما."],
+  pv3:["The portal does not use advertising or analytics cookies. It is hosted on GitHub Pages, which may keep standard server logs under its own privacy policy.","পোর্টাল বিজ্ঞাপন বা অ্যানালিটিক্স কুকি ব্যবহার করে না। এটি GitHub Pages-এ হোস্ট করা, যারা নিজেদের গোপনীয়তা নীতি অনুযায়ী সাধারণ সার্ভার লগ রাখতে পারে।","لا يستخدم الموقع ملفات تعريف ارتباط للإعلانات أو التحليلات. ويُستضاف على GitHub Pages الذي قد يحتفظ بسجلات خادم اعتيادية وفق سياسة الخصوصية الخاصة به."],
+  pv4:["Fonts are loaded from Google Fonts, which can see your IP address when the page loads.","ফন্ট Google Fonts থেকে লোড হয়, পেজ খোলার সময় তারা আপনার আইপি ঠিকানা দেখতে পারে।","تُحمَّل الخطوط من Google Fonts التي يمكنها رؤية عنوان IP الخاص بك عند تحميل الصفحة."],
+  pv5:["The search boxes for the Qur'an, Hadith and dictionaries send the word you type to the website you choose, such as Quran.com, Sunnah.com or Cambridge Dictionary. That website's own privacy policy applies.","কুরআন, হাদিস ও অভিধানের সার্চ বক্স আপনার লেখা শব্দ আপনার বেছে নেওয়া ওয়েবসাইটে (যেমন Quran.com, Sunnah.com বা Cambridge Dictionary) পাঠায়। সেই ওয়েবসাইটের গোপনীয়তা নীতি প্রযোজ্য।","تُرسل مربعات البحث في القرآن والحديث والقواميس الكلمة التي تكتبها إلى الموقع الذي تختاره، مثل Quran.com وSunnah.com وCambridge Dictionary. وتسري سياسة الخصوصية الخاصة بذلك الموقع."],
+  sc_i:["Jurists named in Al-Mawsu'a al-Fiqhiyya al-Kuwaitiyya, in Arabic alphabetical order. Click a name to read the biography on Shamela.","আল-মাউসুআ আল-ফিকহিয়্যা আল-কুয়েতিয়্যায় উল্লিখিত ফকিহদের নাম, আরবি বর্ণানুক্রমে। নামে ক্লিক করলে শামেলায় তাঁর জীবনী খুলবে।","الفقهاء المذكورون في الموسوعة الفقهية الكويتية مرتبين على حروف الهجاء. اضغط على الاسم لقراءة ترجمته في المكتبة الشاملة."],
+  sc_ph:["Search a name","নাম খুঁজুন","ابحث عن اسم"], sc_all:["All","সব","الكل"], sc_none:["No name found.","কোনো নাম পাওয়া যায়নি।","لم يوجد اسم."],
+  sc_n:["names","টি নাম","اسمًا"], sc_more:["Show more","আরও দেখুন","عرض المزيد"], sc_part:["Part","খণ্ড","الجزء"],
+  sc_src:["Source: Al-Mawsu'a al-Fiqhiyya al-Kuwaitiyya, Tarajim al-Fuqaha, on Shamela.","উৎস: আল-মাউসুআ আল-ফিকহিয়্যা আল-কুয়েতিয়্যা, তারাজিমুল ফুকাহা, শামেলা।","المصدر: الموسوعة الفقهية الكويتية، تراجم الفقهاء، المكتبة الشاملة."],
   ft_copy:["Copyright policy","কপিরাইট নীতিমালা","سياسة حقوق النشر"], ft_priv:["Privacy","গোপনীয়তা","الخصوصية"],
   ft_base:["This is not the official website of Islamic Arabic University. Content is entered from the department and from reliable sources.","এটি ইসলামি আরবি বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইট নয়। কনটেন্ট বিভাগ ও নির্ভরযোগ্য উৎস থেকে যুক্ত করা হয়।","هذا ليس الموقع الرسمي للجامعة الإسلامية العربية. تُدخل المحتويات من القسم ومن مصادر موثوقة."]
 };
@@ -1234,7 +1388,7 @@ function setLang(l){
   document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
   document.getElementById("searchStatus").textContent = "";
   updateCat();
-  updateLib(); updateHome(); updateDict();
+  updateLib(); updateHome(); updateDict(); updateSch();
   store("afis-lang", l);
 }
 function el(tag, cls, text, dir){
@@ -1539,7 +1693,7 @@ function updateDict(){
   var panel = el("div", "dpanel");
   var rowF = el("div"), rowT = el("div");
   rowF.appendChild(el("span", "dl", T.d_fromL[i])); rowT.appendChild(el("span", "dl", T.d_toL[i]));
-  var fromBox = el("div", "dfrom"), toBox = el("div", "dto");
+  var fromBox = el("div", "dfrom"), toBox = el("div", "dfrom");
   fromBox.setAttribute("role", "group"); toBox.setAttribute("role", "group");
   ["ar","bn","en","ur"].forEach(function(g){
     var t = el("button", "dtile"); t.type = "button"; t.setAttribute("data-f", g);
@@ -1547,7 +1701,9 @@ function updateDict(){
     t.appendChild(el("span", "dn2", T["ln_" + g][i]));
     t.addEventListener("click", function(){ dictFrom = g; sel(); });
     fromBox.appendChild(t);
-    var c = el("button", "dchip", T["ln_" + g][i]); c.type = "button"; c.setAttribute("data-t", g);
+    var c = el("button", "dtile"); c.type = "button"; c.setAttribute("data-t", g);
+    c.appendChild(el("span", "dg", GLYPH[g])).setAttribute("lang", g);
+    c.appendChild(el("span", "dn2", T["ln_" + g][i]));
     c.addEventListener("click", function(){ dictTo = g; sel(); });
     toBox.appendChild(c);
   });
@@ -1557,7 +1713,8 @@ function updateDict(){
   var btn = el("button", "", T.e_go[i]); btn.type = "submit";
   f.appendChild(inp); f.appendChild(btn);
   var via = el("p", "dvia");
-  panel.appendChild(rowF); panel.appendChild(rowT); panel.appendChild(f); panel.appendChild(via);
+  var two = el("div", "dtwo"); two.appendChild(rowF); two.appendChild(rowT);
+  panel.appendChild(two); panel.appendChild(f); panel.appendChild(via);
   box.appendChild(panel);
   function cur(){ return DICTS.filter(function(d){ return d.a === dictFrom && d.b === dictTo; })[0]; }
   function sel(){
@@ -1579,6 +1736,73 @@ function updateDict(){
   });
   sel();
 }
+
+
+/* Scholars & Authors: names from the Shamela biographies, each linking to its Shamela page */
+var schLetter = "", schQuery = "", schShown = 120, SCH_STEP = 120, SCH_IDX = null;
+function arNorm(x){
+  x = String(x).replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647").replace(/\s+/g, " ").trim();
+  return x;
+}
+function arKey(x){ var k = arNorm(x); if (k.indexOf("\u0627\u0644") === 0 && k.length > 3) k = k.slice(2); return k; }
+function schPartOf(id){ var n = 0; for (var i = 0; i < SCH_PARTS.length; i++) if (id >= SCH_PARTS[i]) n = i + 1; return n; }
+function buildSchIdx(){
+  SCH_IDX = SCHOLARS.map(function(r){ return { r: r, g: arKey(r[0]).charAt(0), h: arNorm(r[0] + " " + r[1] + " " + r[2]) }; });
+}
+function updateSch(){
+  var i = LANGS.indexOf(root.lang);
+  if (!document.getElementById("schList")) return;
+  if (!SCH_IDX) buildSchIdx();
+  var q = arNorm(schQuery);
+  var list = SCH_IDX.filter(function(x){ return (!schLetter || x.g === schLetter) && (!q || x.h.indexOf(q) > -1); });
+  var letters = [], seen = {};
+  SCH_IDX.forEach(function(x){ if (x.g && !seen[x.g]){ seen[x.g] = 1; letters.push(x.g); } });
+  document.getElementById("schBig").textContent = SCH_IDX.length;
+  document.getElementById("schBigL").textContent = T.sc_n[i];
+  var lb = document.getElementById("schLetters"); lb.textContent = "";
+  if (letters.length > 1){
+    var all = el("button", "all", T.sc_all[i]); all.type = "button"; all.setAttribute("aria-pressed", schLetter === "");
+    all.addEventListener("click", function(){ schLetter = ""; schShown = SCH_STEP; updateSch(); }); lb.appendChild(all);
+  }
+  letters.forEach(function(L){
+    var b = el("button", "", L); b.type = "button"; b.setAttribute("aria-pressed", schLetter === L || letters.length === 1);
+    b.addEventListener("click", function(){ schLetter = (schLetter === L ? "" : L); schShown = SCH_STEP; updateSch(); }); lb.appendChild(b);
+  });
+  document.getElementById("schCount").textContent = (q || schLetter) ? list.length + " " + T.sc_n[i] : "";
+  var box = document.getElementById("schList"); box.textContent = "";
+  var cur = null, ul = null, shown = list.slice(0, schShown), counts = {};
+  list.forEach(function(x){ counts[x.g] = (counts[x.g] || 0) + 1; });
+  shown.forEach(function(x){
+    if (x.g !== cur){
+      cur = x.g;
+      var sec = el("section", "ssec"), hd = el("div", "shd");
+      hd.appendChild(el("span", "gl", cur)).setAttribute("lang", "ar");
+      hd.appendChild(el("span", "gn", counts[cur] + " " + T.sc_n[i]));
+      sec.appendChild(hd); ul = el("ul", "slist"); sec.appendChild(ul); box.appendChild(sec);
+    }
+    var r = x.r, ids = r[3], li = el("li");
+    var a = el("a", "srow"); a.href = "https://shamela.ws/book/11430/" + ids[0]; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.appendChild(el("span", "sn", r[0]));
+    var meta = [r[1] ? "(" + r[1] + ")" : "", r[2]].filter(Boolean).join(" ");
+    if (meta) a.appendChild(el("span", "sd", meta));
+    a.appendChild(el("span", "go", "\u2197"));
+    li.appendChild(a);
+    if (ids.length > 1){
+      var sp = el("div", "sp");
+      ids.slice(1).forEach(function(id){
+        var p = el("a", "", T.sc_part[i] + " " + schPartOf(id)); p.href = "https://shamela.ws/book/11430/" + id; p.target = "_blank"; p.rel = "noopener noreferrer"; sp.appendChild(p);
+      });
+      li.appendChild(sp);
+    }
+    ul.appendChild(li);
+  });
+  document.getElementById("schEmpty").hidden = list.length > 0;
+  var more = document.getElementById("schMore");
+  more.hidden = list.length <= schShown; more.textContent = T.sc_more[i] + " (" + Math.min(SCH_STEP, list.length - schShown) + ")";
+}
+document.getElementById("schForm").addEventListener("submit", function(e){ e.preventDefault(); schQuery = document.getElementById("schQ").value; schShown = SCH_STEP; updateSch(); });
+document.getElementById("schQ").addEventListener("input", function(){ schQuery = this.value; schShown = SCH_STEP; updateSch(); });
+document.getElementById("schMore").addEventListener("click", function(){ schShown += SCH_STEP; updateSch(); });
 
 /* Home previews: courses, library shelves */
 var HOME_COURSES = ["206102","206203","206205","206206","206301","206302","206305","206401"];
@@ -1612,6 +1836,10 @@ document.getElementById("homeShelves").addEventListener("click", function(e){
 document.getElementById("homeHon").addEventListener("click", function(){
   var y = document.getElementById("honYears"), hb = document.getElementById("honBtn");
   y.hidden = false; hb.setAttribute("aria-expanded","true");
+});
+document.getElementById("homeDict").addEventListener("click", function(e){
+  var a = e.target.closest("[data-go-dict]"); if (!a) return;
+  dictFrom = a.getAttribute("data-go-dict"); dictTo = dictFrom; updateDict();
 });
 /* Programs: Honours opens its four years; a year or Masters filters the catalogue */
 (function(){
@@ -1660,7 +1888,7 @@ document.getElementById("searchForm").addEventListener("submit", function(e){
 
 
 /* Pages: one file, separate pages by hash (#/programs, #/courses, #/library) */
-var PAGES = ["programs","courses","library","dictionary"], curView = "home";
+var PAGES = ["programs","courses","library","dictionary","copyright","privacy","scholars"], curView = "home";
 function routeKey(){
   var h = location.hash.replace(/^#\/?/, "");
   if (PAGES.indexOf(h) > -1) return {view:h};
